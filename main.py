@@ -16,6 +16,7 @@ def write_entry():
     folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(folder, exist_ok=True)
     assert len(LINE) <= 200, "line must fit the 200-char gate"
+    assert "\n" not in LINE, "one line means one line"
     target = os.path.join(folder, "entry.txt")
     with open(target, "w", encoding="utf-8") as handle:
         handle.write(LINE)
